@@ -218,3 +218,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Generado por ANTLR
+*Lexer.py
+*Parser.py
+*Listener.py
+*Visitor.py
+*.interp
+*.tokens
+.antlr/
