@@ -227,3 +227,5 @@ __marimo__/
 *.interp
 *.tokens
 .antlr/
+
+!probarErrorListener.py
