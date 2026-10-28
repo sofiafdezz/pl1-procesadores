@@ -229,3 +229,5 @@ __marimo__/
 .antlr/
 
 !probarErrorListener.py
+!pokemon/src/visitor.py
+!pokemon/src/test_visitor.py
