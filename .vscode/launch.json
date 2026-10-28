@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Arbol arbol_demo.c",
+      "type": "antlr-debug",
+      "request": "launch",
+      "input": "${workspaceFolder}/cminus/pruebas_ext/arbol_for.c",
+      "grammar": "${workspaceFolder}/cminus/CMinus.g4",
+      "startRule": "program",
+      "printParseTree": true,
+      "visualParseTree": true
+    }
+  ]
+}
