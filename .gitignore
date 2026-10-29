@@ -229,3 +229,7 @@ __marimo__/
 .antlr/
 
 !probarErrorListener.py
+
+# Índice de nombres reservados (se regenera con pokemon/src/comprobar_logs.py)
+pokemon/diccionario/nombres_reservados.txt
+!pokemon/generar_parser.py
