@@ -1,0 +1,164 @@
+Setup
+Mar_GP chose heads for the opening coin flip.
+Mar_GP won the coin toss.
+Mar_GP decided to go first.
+Mar_GP drew 7 cards for the opening hand.
+- 7 drawn cards.
+sofiafdezz5 drew 7 cards for the opening hand.
+- 7 drawn cards.
+   • Basic Fire Energy, Buddy-Buddy Poffin, Lillie's Determination, Buddy-Buddy Poffin, Dusknoir, Fezandipiti ex, Lillie's Determination
+Mar_GP took a mulligan.
+- Cards revealed from Mulligan 1
+   • Buddy-Buddy Poffin, Lillie's Determination, Dragapult ex, Lillie's Determination, Dragapult ex, Neo Upper Energy, Boss's Orders
+sofiafdezz5 drew 1 more card because Mar_GP took at least 1 mulligan.
+- sofiafdezz5 drew Basic Fire Energy.
+Mar_GP played Dreepy to the Active Spot.
+sofiafdezz5 played Fezandipiti ex to the Active Spot.
+
+Mar_GP's Turn
+Mar_GP drew a card.
+Mar_GP played Buddy-Buddy Poffin.
+- Mar_GP drew 2 cards and played them to the Bench.
+   • Dreepy, Duskull
+- Mar_GP shuffled their deck.
+Mar_GP attached Basic Psychic Energy to Dreepy in the Active Spot.
+Mar_GP ended their turn.
+
+sofiafdezz5's Turn
+sofiafdezz5 drew Judge.
+sofiafdezz5 attached Basic Fire Energy to Fezandipiti ex in the Active Spot.
+sofiafdezz5 played Buddy-Buddy Poffin.
+- sofiafdezz5 drew 2 cards and played them to the Bench.
+   • Dreepy, Duskull
+- sofiafdezz5 shuffled their deck.
+sofiafdezz5 played Judge.
+- sofiafdezz5 shuffled 5 cards into their deck.
+   • Basic Fire Energy, Buddy-Buddy Poffin, Lillie's Determination, Dusknoir, Lillie's Determination
+- Mar_GP shuffled 5 cards into their deck.
+- sofiafdezz5 drew 4 cards.
+   • Team Rocket's Petrel, Ultra Ball, Basic Psychic Energy, Dusclops
+- Mar_GP drew 4 cards.
+sofiafdezz5 retreated Fezandipiti ex to the Bench.
+- Basic Fire Energy was discarded from sofiafdezz5's Fezandipiti ex.
+sofiafdezz5's Dreepy is now in the Active Spot.
+sofiafdezz5 played Ultra Ball.
+- sofiafdezz5 discarded 2 cards.
+   • Dusclops, Team Rocket's Petrel
+- sofiafdezz5 drew Dragapult ex.
+- sofiafdezz5 shuffled their deck.
+sofiafdezz5 ended their turn.
+
+Mar_GP's Turn
+Mar_GP drew a card.
+Mar_GP evolved Dreepy to Drakloak in the Active Spot.
+Mar_GP's Drakloak used Recon Directive.
+- Mar_GP drew a card.
+Mar_GP played Buddy-Buddy Poffin.
+- Mar_GP drew 2 cards and played them to the Bench.
+   • Dreepy, Duskull
+- Mar_GP shuffled their deck.
+Mar_GP ended their turn.
+
+sofiafdezz5's Turn
+sofiafdezz5 drew Ultra Ball.
+sofiafdezz5 attached Basic Psychic Energy to Dreepy in the Active Spot.
+sofiafdezz5's Dreepy used Petty Grudge on Mar_GP’s Drakloak for 10 damage.
+
+Mar_GP's Turn
+Mar_GP drew a card.
+Mar_GP attached Basic Psychic Energy to Dreepy on the Bench.
+Mar_GP played Judge.
+- Mar_GP shuffled 3 cards into their deck.
+- sofiafdezz5 shuffled 2 cards into their deck.
+   • Dragapult ex, Ultra Ball
+- Mar_GP drew 4 cards.
+- sofiafdezz5 drew 4 cards.
+   • Buddy-Buddy Poffin, Night Stretcher, Neo Upper Energy, Jamming Tower
+Mar_GP played Rare Candy.
+- Mar_GP evolved Dreepy to Dragapult ex on the Bench.
+Mar_GP ended their turn.
+
+sofiafdezz5's Turn
+sofiafdezz5 drew Dragapult ex.
+sofiafdezz5 attached Neo Upper Energy to Dreepy in the Active Spot.
+sofiafdezz5's Dreepy used Petty Grudge on Mar_GP’s Drakloak for 10 damage.
+
+Mar_GP's Turn
+Mar_GP drew a card.
+Mar_GP attached Basic Fire Energy to Dragapult ex on the Bench.
+Mar_GP retreated Drakloak to the Bench.
+- Basic Psychic Energy was discarded from Mar_GP's Drakloak.
+Mar_GP's Dragapult ex is now in the Active Spot.
+Mar_GP's Drakloak used Recon Directive.
+- Mar_GP drew a card.
+Mar_GP played Boss's Orders.
+- sofiafdezz5's Fezandipiti ex was switched with sofiafdezz5's Dreepy to become the Active Pokémon.
+sofiafdezz5's Fezandipiti ex is now in the Active Spot.
+Mar_GP's Dragapult ex used Phantom Dive on sofiafdezz5’s Fezandipiti ex for 200 damage.
+- Mar_GP put 6 damage counters on Mar_GP's Duskull.
+sofiafdezz5's Duskull was Knocked Out!
+Mar_GP took a Prize card.
+A card was added to Mar_GP's hand.
+
+sofiafdezz5's Turn
+sofiafdezz5 drew Basic Fire Energy.
+sofiafdezz5's Fezandipiti ex used Flip the Script.
+- sofiafdezz5 drew 3 cards.
+   • Boss's Orders, Rare Candy, Dusclops
+sofiafdezz5 played Jamming Tower to the Stadium spot.
+sofiafdezz5 played Night Stretcher.
+- sofiafdezz5 moved sofiafdezz5's Dusclops to their hand.
+sofiafdezz5 played Boss's Orders.
+- Mar_GP's Dreepy was switched with Mar_GP's Dragapult ex to become the Active Pokémon.
+Mar_GP's Dreepy is now in the Active Spot.
+sofiafdezz5 attached Basic Fire Energy to Fezandipiti ex in the Active Spot.
+sofiafdezz5 retreated Fezandipiti ex to the Bench.
+- Basic Fire Energy was discarded from sofiafdezz5's Fezandipiti ex.
+sofiafdezz5's Dreepy is now in the Active Spot.
+sofiafdezz5 played Buddy-Buddy Poffin.
+- sofiafdezz5 drew Dreepy and played it to the Bench.
+- sofiafdezz5 shuffled their deck.
+sofiafdezz5's Dreepy used Petty Grudge on Mar_GP’s Dreepy for 10 damage.
+
+Mar_GP's Turn
+Mar_GP drew a card.
+Mar_GP played Meowth ex to the Bench.
+Mar_GP's Meowth ex used Last-Ditch Catch.
+- Mar_GP drew Judge.
+- Mar_GP shuffled their deck.
+Mar_GP's Drakloak used Recon Directive.
+- Mar_GP drew a card.
+Mar_GP attached Basic Fire Energy to Dreepy in the Active Spot.
+Mar_GP retreated Dreepy to the Bench.
+- Basic Fire Energy was discarded from Mar_GP's Dreepy.
+Mar_GP's Dragapult ex is now in the Active Spot.
+Mar_GP played Judge.
+- Mar_GP shuffled 3 cards into their deck.
+- sofiafdezz5 shuffled 4 cards into their deck.
+   • Dragapult ex, Rare Candy, Dusclops, Dusclops
+- Mar_GP drew 4 cards.
+- sofiafdezz5 drew 4 cards.
+   • Jamming Tower, Dragapult ex, Rare Candy, Dusclops
+Mar_GP played Rare Candy.
+- Mar_GP evolved Duskull to Dusknoir on the Bench.
+Mar_GP's Dusknoir used Cursed Blast.
+- Mar_GP put 13 damage counters on Mar_GP's Dreepy.
+sofiafdezz5's Dreepy was Knocked Out!
+Mar_GP's Dusknoir was Knocked Out!
+Duskull was discarded from Mar_GP's Dusknoir.
+sofiafdezz5 took a Prize card.
+Duskull was added to sofiafdezz5's hand.
+Mar_GP took a Prize card.
+A card was added to Mar_GP's hand.
+Mar_GP's Dragapult ex used Phantom Dive on sofiafdezz5’s Dreepy for 200 damage.
+- Mar_GP put 6 damage counters on Mar_GP's Fezandipiti ex.
+sofiafdezz5's Dreepy was Knocked Out!
+- 2 cards were discarded from sofiafdezz5's Dreepy.
+   • Basic Psychic Energy, Neo Upper Energy
+sofiafdezz5's Fezandipiti ex was Knocked Out!
+Mar_GP took 3 Prize cards.
+A card was added to Mar_GP's hand.
+A card was added to Mar_GP's hand.
+A card was added to Mar_GP's hand.
+Knocked Out with no Benched Pokémon. Mar_GP wins.
+

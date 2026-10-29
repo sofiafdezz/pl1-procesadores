@@ -1,0 +1,6 @@
+# Nombres reservados que no han salido en ningún log de logs/ pero sí existen
+# en las 9 barajas iniciales (copiarlos desde la vista de baraja del juego).
+# Formato: CATEGORIA<TAB>Nombre   (CATEGORIA = CARTA o ATAQUE). '#' comenta.
+# Ejemplo:
+# CARTA	Basic Fire Energy
+# ATAQUE	Aura Jab
