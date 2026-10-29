@@ -111,21 +111,22 @@ Comprobación exhaustiva contra los requisitos del enunciado:
 
 | Componente | Requisito del Enunciado | Estado | Dónde está ubicado |
 | :--- | :--- | :---: | :--- |
-| **C− Básico** | Gramática de Louden funcional | ✅ **COMPLETO** | [`cminus/CMinus.g4`](file:///Users/carlosandredeleon/Desktop/Cuarto/1er%20cuatri/Procesadores%20de%20lenguaje/PL1/cminus/CMinus.g4) |
-| **C− Pruebas** | Batería `prueba01`-`10` clasificada | ✅ **COMPLETO** | [`cminus/comprobar_pruebas.py`](file:///Users/carlosandredeleon/Desktop/Cuarto/1er%20cuatri/Procesadores%20de%20lenguaje/PL1/cminus/comprobar_pruebas.py) |
-| **C− Extensión A** | `for`, `-x`, `%`, `char` y pruebas | ✅ **COMPLETO** | [`cminus/pruebas_ext/`](file:///Users/carlosandredeleon/Desktop/Cuarto/1er%20cuatri/Procesadores%20de%20lenguaje/PL1/cminus/pruebas_ext) |
-| **C− Extensión B** | `&&`, `\|\|`, `!`, `bool`, `true`, `false` | ✅ **COMPLETO** | [`cminus/pruebas_ext/`](file:///Users/carlosandredeleon/Desktop/Cuarto/1er%20cuatri/Procesadores%20de%20lenguaje/PL1/cminus/pruebas_ext) |
-| **C− Imágenes** | Capturas de árboles sintácticos | ✅ **COMPLETO** | `memoria/*.svg`, `memoria/ast_prueba01.png` |
-| **Pokémon Básico** | Lexer y Parser que reconozcan logs | ✅ **COMPLETO** | [`pokemon/grammar/Pokemon.g4`](file:///Users/carlosandredeleon/Desktop/Cuarto/1er%20cuatri/Procesadores%20de%20lenguaje/PL1/pokemon/grammar/Pokemon.g4) |
-| **Pokémon Nombres** | Filtro de nombres no reservados | ✅ **COMPLETO** | [`pokemon/src/nombres.py`](file:///Users/carlosandredeleon/Desktop/Cuarto/1er%20cuatri/Procesadores%20de%20lenguaje/PL1/pokemon/src/nombres.py) |
-| **Pokémon Logs** | Logs de ejemplo + partidas propias | ✅ **COMPLETO** | 7 logs en [`logs/`](file:///Users/carlosandredeleon/Desktop/Cuarto/1er%20cuatri/Procesadores%20de%20lenguaje/PL1/logs) (2 oficiales + 5 propias) |
-| **Pokémon Avanzado**| Tabla de símbolos (Estado) | ✅ **COMPLETO** | [`pokemon/src/game_state.py`](file:///Users/carlosandredeleon/Desktop/Cuarto/1er%20cuatri/Procesadores%20de%20lenguaje/PL1/pokemon/src/game_state.py) |
-| **Pokémon Avanzado**| Visitor del AST | ✅ **COMPLETO** | [`pokemon/src/visitor.py`](file:///Users/carlosandredeleon/Desktop/Cuarto/1er%20cuatri/Procesadores%20de%20lenguaje/PL1/pokemon/src/visitor.py) |
-| **Pokémon Avanzado**| Resumen de partida por consola | ✅ **COMPLETO** | [`pokemon/src/analizar_log.py`](file:///Users/carlosandredeleon/Desktop/Cuarto/1er%20cuatri/Procesadores%20de%20lenguaje/PL1/pokemon/src/analizar_log.py) |
-| **ErrorListener** | Formateo propio y distinción léxico/sintáctico | ✅ **COMPLETO** | [`error.py`](file:///Users/carlosandredeleon/Desktop/Cuarto/1er%20cuatri/Procesadores%20de%20lenguaje/PL1/error.py) |
-| **Memoria Técnica**| Documento completo con portada e índice | ✅ **COMPLETO** | [`memoria/Memoria_PL1.md`](file:///Users/carlosandredeleon/Desktop/Cuarto/1er%20cuatri/Procesadores%20de%20lenguaje/PL1/memoria/Memoria_PL1.md) |
-| **Compilador** | Script unificado de compilación ANTLR | ✅ **COMPLETO** | [`build_grammars.sh`](file:///Users/carlosandredeleon/Desktop/Cuarto/1er%20cuatri/Procesadores%20de%20lenguaje/PL1/build_grammars.sh) |
-| **Repositorio Git**| Commits al día en rama `main` en GitHub | ✅ **COMPLETO** | Sincronizado en `origin/main` |
+| **C− Básico** | Gramática de Louden funcional | **COMPLETO** | [`cminus/CMinus.g4`](file:///Users/carlosandredeleon/Desktop/Cuarto/1er%20cuatri/Procesadores%20de%20lenguaje/PL1/cminus/CMinus.g4) |
+| **C− Pruebas** | Batería `prueba01`-`10` clasificada | **COMPLETO** | [`cminus/comprobar_pruebas.py`](file:///Users/carlosandredeleon/Desktop/Cuarto/1er%20cuatri/Procesadores%20de%20lenguaje/PL1/cminus/comprobar_pruebas.py) |
+| **C− Extensión A** | `for`, `-x`, `%`, `char` y pruebas | **COMPLETO** | [`cminus/pruebas_ext/`](file:///Users/carlosandredeleon/Desktop/Cuarto/1er%20cuatri/Procesadores%20de%20lenguaje/PL1/cminus/pruebas_ext) |
+| **C− Extensión B** | `&&`, `\|\|`, `!`, `bool`, `true`, `false` | **COMPLETO** | [`cminus/pruebas_ext/`](file:///Users/carlosandredeleon/Desktop/Cuarto/1er%20cuatri/Procesadores%20de%20lenguaje/PL1/cminus/pruebas_ext) |
+| **C− Imágenes** | Capturas de árboles sintácticos | **COMPLETO** | `memoria/*.svg`, `memoria/ast_prueba01.png` |
+| **Pokémon Básico** | Lexer y Parser que reconozcan logs | **COMPLETO** | [`pokemon/grammar/Pokemon.g4`](file:///Users/carlosandredeleon/Desktop/Cuarto/1er%20cuatri/Procesadores%20de%20lenguaje/PL1/pokemon/grammar/Pokemon.g4) |
+| **Pokémon Nombres** | Filtro de nombres no reservados | **COMPLETO** | [`pokemon/src/nombres.py`](file:///Users/carlosandredeleon/Desktop/Cuarto/1er%20cuatri/Procesadores%20de%20lenguaje/PL1/pokemon/src/nombres.py) |
+| **Pokémon Logs** | Logs de ejemplo + partidas propias | **COMPLETO** | 7 logs en [`logs/`](file:///Users/carlosandredeleon/Desktop/Cuarto/1er%20cuatri/Procesadores%20de%20lenguaje/PL1/logs) (2 oficiales + 5 propias) |
+| **Pokémon Avanzado**| Tabla de símbolos (Estado) | **COMPLETO** | [`pokemon/src/game_state.py`](file:///Users/carlosandredeleon/Desktop/Cuarto/1er%20cuatri/Procesadores%20de%20lenguaje/PL1/pokemon/src/game_state.py) |
+| **Pokémon Avanzado**| Visitor del AST | **COMPLETO** | [`pokemon/src/visitor.py`](file:///Users/carlosandredeleon/Desktop/Cuarto/1er%20cuatri/Procesadores%20de%20lenguaje/PL1/pokemon/src/visitor.py) |
+| **Pokémon Avanzado**| Resumen de partida por consola | **COMPLETO** | [`pokemon/src/analizar_log.py`](file:///Users/carlosandredeleon/Desktop/Cuarto/1er%20cuatri/Procesadores%20de%20lenguaje/PL1/pokemon/src/analizar_log.py) |
+| **ErrorListener** | Formateo propio y distinción léxico/sintáctico | **COMPLETO** | [`error.py`](file:///Users/carlosandredeleon/Desktop/Cuarto/1er%20cuatri/Procesadores%20de%20lenguaje/PL1/error.py) |
+| **Memoria Técnica**| Documento completo con portada e índice | **COMPLETO** | [`memoria/Memoria_PL1.md`](file:///Users/carlosandredeleon/Desktop/Cuarto/1er%20cuatri/Procesadores%20de%20lenguaje/PL1/memoria/Memoria_PL1.md) |
+| **Compilador** | Script unificado de compilación ANTLR | **COMPLETO** | [`build_grammars.sh`](file:///Users/carlosandredeleon/Desktop/Cuarto/1er%20cuatri/Procesadores%20de%20lenguaje/PL1/build_grammars.sh) |
+| **Repositorio Git**| Commits al día en rama `main` en GitHub | **COMPLETO** | Sincronizado en `origin/main` |
+
 
 ---
 

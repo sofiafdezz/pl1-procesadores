@@ -5,7 +5,7 @@ Proyecto de implementación de analizadores léxicos, sintácticos y AST para **
 
 ---
 
-## 🛠️ Requisitos e Instalación
+## Requisitos e Instalación
 
 ### 1. Requisitos previos
 - **Java** (JRE/JDK 11+): Necesario para ejecutar el generador de ANTLR4 (`java -version`).
@@ -32,7 +32,7 @@ Cada vez que se modifique o añada un fichero `.g4`:
 
 ---
 
-## 📁 Estructura del Proyecto
+## Estructura del Proyecto
 
 ```text
 ├── cminus/
@@ -50,7 +50,7 @@ Cada vez que se modifique o añada un fichero `.g4`:
 
 ---
 
-## 💻 Extensiones Recomendadas para VS Code
+## Extensiones Recomendadas para VS Code
 
 Al abrir este proyecto en VS Code se sugerirá instalar:
 1. **ANTLR4 grammar syntax support** (`mike-lischke.vscode-antlr4`) — Resaltado de sintaxis, depuración y visualización gráfica del árbol sintáctico.
