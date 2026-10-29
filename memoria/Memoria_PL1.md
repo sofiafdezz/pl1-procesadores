@@ -209,11 +209,11 @@ La ejecución mediante [`pokemon/src/analizar_log.py`](file:///Users/carlosandre
 =================================================================
           RESUMEN DE LA PARTIDA — POKÉMON TCG LIVE
 =================================================================
-  🏆 GANADOR:          DrCompiler (todos los premios tomados)
-  ⏱️  TURNOS JUGADOS:   10
+  GANADOR:             DrCompiler (todos los premios tomados)
+  TURNOS JUGADOS:      10
 -----------------------------------------------------------------
 
-  👤 JUGADOR: DUDEJADEN
+  JUGADOR: DUDEJADEN
      • Pokémon Activo:        Ninguno / K.O.
      • Banca (7 Pokémon):       Solrock, Hariyama, Hariyama, Meowth ex, Solrock, Lunatone, Mega Lucario ex
      • Premios restantes:     3 / 6
@@ -229,7 +229,7 @@ La ejecución mediante [`pokemon/src/analizar_log.py`](file:///Users/carlosandre
          - Meowth ex
          - Ultra Ball
 
-  👤 JUGADOR: DRCOMPILER
+  JUGADOR: DRCOMPILER
      • Pokémon Activo:        Mega Lucario ex
      • Banca (7 Pokémon):       Mega Lucario ex, Hariyama, Mega Lucario ex, Riolu, Fezandipiti ex, Solrock, Meowth ex
      • Premios restantes:     0 / 6

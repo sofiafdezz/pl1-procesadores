@@ -126,15 +126,15 @@ class GameState:
         
         if self.winner:
             motivo = " (por concesión)" if self.conceded else " (todos los premios tomados)"
-            print(f"  🏆 GANADOR:          {self.winner}{motivo}")
+            print(f"  GANADOR:             {self.winner}{motivo}")
         else:
-            print("  🏆 GANADOR:          Partida no concluida o empate")
+            print("  GANADOR:             Partida no concluida o empate")
             
-        print(f"  ⏱️  TURNOS JUGADOS:   {self.turn_count}")
+        print(f"  TURNOS JUGADOS:      {self.turn_count}")
         print("-" * 65)
 
         for name, p in self.players.items():
-            print(f"\n  👤 JUGADOR: {name.upper()}")
+            print(f"\n  JUGADOR: {name.upper()}")
             print(f"     • Pokémon Activo:        {p.active_pokemon or 'Ninguno / K.O.'}")
             bench_str = ", ".join(p.bench) if p.bench else "Vacía"
             print(f"     • Banca ({len(p.bench)} Pokémon):       {bench_str}")
