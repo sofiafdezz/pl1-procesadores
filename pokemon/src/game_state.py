@@ -61,6 +61,25 @@ class PlayerState:
             idx = self.bench.index(base_name)
             self.bench[idx] = evolved_name
 
+    def devolve_pokemon(self, evolved_name: str, base_name: str) -> None:
+        """Desevoluciona un Pokémon activo o de banca devolviendo la evolución a la mano."""
+        if self.active_pokemon == evolved_name:
+            self.active_pokemon = base_name
+            self.hand.append(evolved_name)
+        elif evolved_name in self.bench:
+            idx = self.bench.index(evolved_name)
+            self.bench[idx] = base_name
+            self.hand.append(evolved_name)
+
+    def move_pokemon_to_hand(self, pokemon_name: str) -> None:
+        """Retira un Pokémon del campo (activo o banca) y lo añade a la mano."""
+        if self.active_pokemon == pokemon_name:
+            self.active_pokemon = None
+            self.hand.append(pokemon_name)
+        elif pokemon_name in self.bench:
+            self.bench.remove(pokemon_name)
+            self.hand.append(pokemon_name)
+
     def switch_pokemon(self, bench_pokemon: str) -> None:
         """Intercambia el Pokémon activo con uno de la banca."""
         if bench_pokemon in self.bench and self.active_pokemon:

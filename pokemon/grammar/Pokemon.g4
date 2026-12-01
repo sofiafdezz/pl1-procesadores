@@ -41,47 +41,76 @@ subLine
     | BULLET breakdownLine                                                # BreakdownItem
     ;
 
-// Acciones de turno. Las etiquetas de elemento (energy=, attacker=...) son las
-// acordadas con el Visitor del nivel avanzado.
+// Acciones de turno, divididas en subreglas por categoría para facilitar la lectura
+// y depuración. Las etiquetas de elemento (energy=, attacker=...) y de alternativa
+// (# DrawAction, # AttackAction...) son las acordadas con el Visitor.
 turnAction
-    // Robo
+    : cardDrawAction
+    | cardPlayAction
+    | energyEvolveAction
+    | activeChangeAction
+    | combatAction
+    | handDeckAction
+    | turnSetupAction
+    ;
+
+// Robo
+cardDrawAction
     : player DREW (A CARD | card) DOT                                     # DrawAction
-    | player DREW NUMBER CARDS (FOR THE OPENING HAND)? DOT                # DrawAction
-    | player DREW (NUMBER CARDS AND PLAYED THEM | card AND PLAYED IT) TO THE BENCH DOT # DrawAction
-    | player DREW NUMBER MORE_ (CARD | CARDS) BECAUSE player TOOK AT LEAST NUMBER (MULLIGAN | MULLIGANS) DOT # DrawAction
-    // Jugar cartas
-    | player PLAYED card TO THE ACTIVE SPOT DOT                           # PlayActiveAction
+    | player DREW count=NUMBER CARDS (FOR THE OPENING HAND)? DOT          # DrawAction
+    | player DREW (count=NUMBER CARDS AND PLAYED THEM | card AND PLAYED IT) TO THE BENCH DOT # DrawToBenchAction
+    | drawer=player DREW count=NUMBER MORE_ (CARD | CARDS) BECAUSE mulliganPlayer=player TOOK AT LEAST mulligans=NUMBER (MULLIGAN | MULLIGANS) DOT # DrawAction
+    ;
+
+// Jugar cartas
+cardPlayAction
+    : player PLAYED card TO THE ACTIVE SPOT DOT                           # PlayActiveAction
     | player PLAYED card TO THE BENCH DOT                                 # PlayBenchAction
     | player PLAYED card TO THE STADIUM SPOT DOT                          # PlayStadiumAction
     | player PLAYED card DOT                                              # PlayTrainerAction
     | card WAS ACTIVATED DOT                                              # CardActivatedEvent
-    // Energía y evolución
-    | player ATTACHED energy=card TO target=pokemon (ON THE BENCH | IN THE ACTIVE SPOT) DOT # AttachEnergyAction
+    ;
+
+// Energía y evolución
+energyEvolveAction
+    : player ATTACHED energy=card TO target=pokemon (ON THE BENCH | IN THE ACTIVE SPOT) DOT # AttachEnergyAction
     | player EVOLVED base=pokemon TO evolved=pokemon (ON THE BENCH | IN THE ACTIVE SPOT) DOT # EvolveAction
     | player DEVOLVED evolved=pokemonRef TO base=pokemon (ON THE BENCH | IN THE ACTIVE SPOT) DOT # DevolveAction
-    // Cambios de Pokémon activo
-    | newActive=pokemonRef WAS SWITCHED WITH previous=pokemonRef TO BECOME THE ACTIVE POKEMON DOT # SwitchAction
+    ;
+
+// Cambios de Pokémon activo
+activeChangeAction
+    : newActive=pokemonRef WAS SWITCHED WITH previous=pokemonRef TO BECOME THE ACTIVE POKEMON DOT # SwitchAction
     | pokemonRef IS NOW IN THE ACTIVE SPOT DOT                            # ActiveSpotEvent
     | player RETREATED pokemon TO THE BENCH DOT                           # RetreatAction
-    // Combate
-    | attacker=pokemonRef USED attack=move (ON victim=pokemonRef FOR damage=NUMBER DAMAGE)? DOT # AttackAction
+    ;
+
+// Combate
+combatAction
+    : attacker=pokemonRef USED attack=move (ON victim=pokemonRef FOR damage=NUMBER DAMAGE)? DOT # AttackAction
     | player CHOSE attack=move DOT?                                       # ChooseAttackAction
-    | pokemonRef TOOK NUMBER DAMAGE DOT                                   # DamageTakenAction
-    | player PUT NUMBER DAMAGE COUNTERS ON pokemonRef DOT                 # DamageCountersAction
+    | pokemonRef TOOK damage=NUMBER DAMAGE DOT                            # DamageTakenAction
+    | player PUT counters=NUMBER DAMAGE COUNTERS ON pokemonRef DOT        # DamageCountersAction
     | DAMAGE TO pokemon WAS PREVENTED DOT                                 # DamagePreventedEvent
     | player FLIPPED (A COIN | NUMBER COINS) COMMA? AND (IT | NUMBER) LANDED ON (HEADS | TAILS) DOT # CoinFlipResult
     | victim=pokemonRef WAS KNOCKED OUT BANG                              # KoEvent
     | player TOOK (A | count=NUMBER) PRIZE (CARD | CARDS) DOT             # PrizeEvent
-    // Mano, mazo, descarte y premios
-    | (A CARD | card) WAS ADDED TO player POSS HAND DOT                   # HandAddAction
+    ;
+
+// Mano, mazo, descarte y premios
+handDeckAction
+    : (A CARD | card) WAS ADDED TO player POSS HAND DOT                   # HandAddAction
     | player MOVED pokemonRef TO THEIR HAND DOT                           # MoveToHandAction
-    | player MOVED player POSS NUMBER CARDS TO THE PRIZE CARDS DOT        # MoveToPrizesAction
-    | player PUT (A CARD | NUMBER CARDS | card) ON THE? (TOP | BOTTOM) OF THEIR DECK DOT # PutInDeckAction
-    | player SHUFFLED (THEIR (DECK | CARDS | PRIZE CARDS) | (NUMBER CARDS | card) INTO THEIR DECK) DOT # ShuffleAction
-    | player DISCARDED (NUMBER CARDS | card) DOT                          # DiscardAction
-    | (NUMBER CARDS | card) (WAS | WERE) DISCARDED FROM pokemonRef DOT    # DiscardAction
-    // Turno y preparación
-    | player ENDED THEIR TURN DOT                                         # EndTurnAction
+    | player MOVED owner=player POSS count=NUMBER CARDS TO THE PRIZE CARDS DOT # MoveToPrizesAction
+    | player PUT (A CARD | count=NUMBER CARDS | card) ON THE? (TOP | BOTTOM) OF THEIR DECK DOT # PutInDeckAction
+    | player SHUFFLED (THEIR (DECK | CARDS | PRIZE CARDS) | (count=NUMBER CARDS | card) INTO THEIR DECK) DOT # ShuffleAction
+    | player DISCARDED (count=NUMBER CARDS | card) DOT                    # DiscardAction
+    | (count=NUMBER CARDS | card) (WAS | WERE) DISCARDED FROM pokemonRef DOT # DiscardFromPokemonEvent
+    ;
+
+// Turno y preparación
+turnSetupAction
+    : player ENDED THEIR TURN DOT                                         # EndTurnAction
     | player DIDNT TAKE AN ACTION IN TIME DOT                             # TimeoutEvent
     | player CHOSE (HEADS | TAILS) FOR THE OPENING COIN FLIP DOT          # CoinFlipAction
     | player WON THE COIN TOSS DOT                                        # CoinTossAction

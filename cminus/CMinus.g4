@@ -11,20 +11,20 @@ declarationList
     ;
 
 declaration
-    : varDeclaration
-    | funDeclaration
+    : varDeclaration                                                        # VarDecl
+    | funDeclaration                                                        # FunDecl
     ;
 
 varDeclaration
-    : typeSpecifier ID SEMI
-    | typeSpecifier ID LBRACK NUM RBRACK SEMI
+    : typeSpecifier ID SEMI                                                 # ScalarVarDecl
+    | typeSpecifier ID LBRACK size=NUM RBRACK SEMI                          # ArrayVarDecl
     ;
 
 typeSpecifier
-    : INT
-    | VOID
-    | CHAR      // Extensión A
-    | BOOL      // Extensión B
+    : INT                                                                   # IntType
+    | VOID                                                                  # VoidType
+    | CHAR                                                                  # CharType      // Extensión A
+    | BOOL                                                                  # BoolType      // Extensión B
     ;
 
 funDeclaration
@@ -32,8 +32,8 @@ funDeclaration
     ;
 
 params
-    : paramList
-    | VOID
+    : paramList                                                             # ParamListParams
+    | VOID                                                                  # VoidParams
     ;
 
 paramList
@@ -41,8 +41,8 @@ paramList
     ;
 
 param
-    : typeSpecifier ID
-    | typeSpecifier ID LBRACK RBRACK
+    : typeSpecifier ID                                                      # ScalarParam
+    | typeSpecifier ID LBRACK RBRACK                                        # ArrayParam
     ;
 
 compoundStmt
@@ -58,11 +58,11 @@ statementList
     ;
 
 statement
-    : expressionStmt
-    | compoundStmt
-    | selectionStmt
-    | iterationStmt
-    | returnStmt
+    : expressionStmt                                                        # ExprStmt
+    | compoundStmt                                                          # BlockStmt
+    | selectionStmt                                                         # SelectionStatement
+    | iterationStmt                                                         # IterationStatement
+    | returnStmt                                                            # ReturnStatement
     ;
 
 expressionStmt
@@ -70,13 +70,13 @@ expressionStmt
     ;
 
 selectionStmt
-    : IF LPAREN expression RPAREN statement (ELSE statement)?
+    : IF LPAREN cond=expression RPAREN thenBranch=statement (ELSE elseBranch=statement)?
     ;
 
 iterationStmt
-    : WHILE LPAREN expression RPAREN statement
+    : WHILE LPAREN cond=expression RPAREN body=statement                    # WhileStmt
     // Extensión A: las tres partes son opcionales, como en C (for (;;) es válido)
-    | FOR LPAREN expression? SEMI expression? SEMI expression? RPAREN statement
+    | FOR LPAREN init=expression? SEMI cond=expression? SEMI step=expression? RPAREN body=statement # ForStmt
     ;
 
 returnStmt
@@ -84,29 +84,29 @@ returnStmt
     ;
 
 expression
-    : var ASSIGN expression
-    | logicOrExpression
+    : var ASSIGN value=expression                                           # AssignExpr
+    | logicOrExpression                                                     # SimpleLogicExpr
     ;
 
 // Extensión B: dos niveles nuevos por encima de los relacionales.
 // Menor precedencia ||, después &&; ambos asociativos por la izquierda.
 logicOrExpression
-    : logicOrExpression OR logicAndExpression
-    | logicAndExpression
+    : left=logicOrExpression OR right=logicAndExpression                    # OrExpr
+    | logicAndExpression                                                    # OrPassThrough
     ;
 
 logicAndExpression
-    : logicAndExpression AND simpleExpression
-    | simpleExpression
+    : left=logicAndExpression AND right=simpleExpression                    # AndExpr
+    | simpleExpression                                                      # AndPassThrough
     ;
 
 var
-    : ID
-    | ID LBRACK expression RBRACK
+    : ID                                                                    # ScalarVar
+    | ID LBRACK index=expression RBRACK                                     # ArrayVar
     ;
 
 simpleExpression
-    : additiveExpression (relop additiveExpression)?
+    : left=additiveExpression (op=relop right=additiveExpression)?
     ;
 
 relop
@@ -114,8 +114,8 @@ relop
     ;
 
 additiveExpression
-    : additiveExpression addop term
-    | term
+    : left=additiveExpression op=addop right=term                           # AddExpr
+    | term                                                                  # AddPassThrough
     ;
 
 addop
@@ -123,8 +123,8 @@ addop
     ;
 
 term
-    : term mulop unaryExpression
-    | unaryExpression
+    : left=term op=mulop right=unaryExpression                              # MulExpr
+    | unaryExpression                                                       # MulPassThrough
     ;
 
 mulop
@@ -135,18 +135,18 @@ mulop
 // Extensiones A y B: operadores unarios prefijos (menos unario y negación lógica).
 // Más precedencia que los multiplicativos; recursiva por la derecha para - -x o !!a.
 unaryExpression
-    : (MINUS | NOT) unaryExpression
-    | factor
+    : op=(MINUS | NOT) operand=unaryExpression                              # UnaryOpExpr
+    | factor                                                                # UnaryPassThrough
     ;
 
 factor
-    : LPAREN expression RPAREN
-    | var
-    | call
-    | NUM
-    | CHAR_LIT  // Extensión A
-    | TRUE      // Extensión B
-    | FALSE     // Extensión B
+    : LPAREN expression RPAREN                                              # ParenFactor
+    | var                                                                   # VarFactor
+    | call                                                                  # CallFactor
+    | NUM                                                                   # NumFactor
+    | CHAR_LIT                                                              # CharFactor    // Extensión A
+    | TRUE                                                                  # TrueFactor    // Extensión B
+    | FALSE                                                                 # FalseFactor   // Extensión B
     ;
 
 call

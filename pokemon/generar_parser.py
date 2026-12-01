@@ -19,15 +19,26 @@ POKEMON = Path(__file__).resolve().parent
 JAR_POR_DEFECTO = "/usr/local/lib/antlr-4.13.2-complete.jar"
 
 
+def _resolver_java() -> str:
+    """Devuelve la ruta al ejecutable de Java, con fallback a OpenJDK de Homebrew en macOS."""
+    java_home = os.environ.get("JAVA_HOME")
+    if java_home:
+        return str(Path(java_home, "bin", "java"))
+    java_homebrew = Path("/opt/homebrew/opt/openjdk/bin/java")
+    if java_homebrew.is_file():
+        return str(java_homebrew)
+    java = shutil.which("java")
+    if not java:
+        sys.exit("No se encuentra java (hace falta Java 11 o superior).")
+    return java
+
+
 def main():
     jar = os.environ.get("ANTLR_JAR", JAR_POR_DEFECTO)
     if not Path(jar).is_file():
         sys.exit(f"No se encuentra el jar de ANTLR en '{jar}'. Indica su ruta con la variable ANTLR_JAR.")
 
-    java_home = os.environ.get("JAVA_HOME")
-    java = str(Path(java_home, "bin", "java")) if java_home else shutil.which("java")
-    if not java:
-        sys.exit("No se encuentra java (hace falta Java 11 o superior).")
+    java = _resolver_java()
 
     # -Xexact-output-dir: sin él, ANTLR anida la salida en pokemon/src/pokemon/grammar/
     orden = [java, "-jar", jar, "-encoding", "UTF-8", "-Dlanguage=Python3", "-visitor", "-no-listener",

@@ -66,8 +66,9 @@ class PokemonGameStateVisitor(PokemonVisitor):
         'DudeJaden drew a card.' / 'DudeJaden drew Riolu.' /
         'DrCompiler drew 8 cards.' (seguido de lista en sub-línea)
         """
-        if ctx.player():
-            jugador = obtener_texto(ctx.player())
+        jugador_ctx = ctx.drawer if getattr(ctx, "drawer", None) else ctx.player()
+        if jugador_ctx:
+            jugador = obtener_texto(jugador_ctx)
             self.last_card_receiver = jugador
             p = self.state.get_or_create_player(jugador)
 
@@ -75,6 +76,16 @@ class PokemonGameStateVisitor(PokemonVisitor):
             if ctx.card():
                 nombre_carta = obtener_texto(ctx.card())
                 p.add_cards_to_hand([nombre_carta])
+        return self.visitChildren(ctx)
+
+    def visitDrawToBenchAction(self, ctx):
+        """'player drew (count=NUMBER cards and played them | card and played it) to the Bench.'"""
+        if ctx.player():
+            jugador = obtener_texto(ctx.player())
+            self.last_card_receiver = jugador
+            p = self.state.get_or_create_player(jugador)
+            if ctx.card():
+                p.play_bench(obtener_texto(ctx.card()))
         return self.visitChildren(ctx)
 
     def visitCardListItem(self, ctx):
@@ -98,6 +109,23 @@ class PokemonGameStateVisitor(PokemonVisitor):
                 p.add_cards_to_hand([obtener_texto(ctx.card())])
         return self.visitChildren(ctx)
 
+    def visitMoveToHandAction(self, ctx):
+        """'player moved pokemonRef to their hand.'"""
+        if ctx.pokemonRef():
+            jugador = obtener_texto(ctx.pokemonRef().player())
+            pkmn = obtener_texto(ctx.pokemonRef().pokemon())
+            p = self.state.get_or_create_player(jugador)
+            p.move_pokemon_to_hand(pkmn)
+        return self.visitChildren(ctx)
+
+    def visitDiscardAction(self, ctx):
+        """'player discarded (count=NUMBER cards | card).'"""
+        if ctx.player() and ctx.card():
+            jugador = obtener_texto(ctx.player())
+            p = self.state.get_or_create_player(jugador)
+            p.remove_card_from_hand(obtener_texto(ctx.card()))
+        return self.visitChildren(ctx)
+
     # --- Puesta en Juego y Campo de Batalla ---
 
     def visitPlayActiveAction(self, ctx):
@@ -119,7 +147,16 @@ class PokemonGameStateVisitor(PokemonVisitor):
         return self.visitChildren(ctx)
 
     def visitPlayTrainerAction(self, ctx):
-        """'X played Card.' (Entrenador, Objeto, Estadio)"""
+        """'X played Card.' (Entrenador, Objeto, Partidario)"""
+        if ctx.player() and ctx.card():
+            jugador = obtener_texto(ctx.player())
+            carta = obtener_texto(ctx.card())
+            p = self.state.get_or_create_player(jugador)
+            p.remove_card_from_hand(carta)
+        return self.visitChildren(ctx)
+
+    def visitPlayStadiumAction(self, ctx):
+        """'X played Card to the Stadium spot.'"""
         if ctx.player() and ctx.card():
             jugador = obtener_texto(ctx.player())
             carta = obtener_texto(ctx.card())
@@ -145,6 +182,16 @@ class PokemonGameStateVisitor(PokemonVisitor):
             evolved_pkmn = obtener_texto(ctx.evolved)
             p = self.state.get_or_create_player(jugador)
             p.evolve_pokemon(base_pkmn, evolved_pkmn)
+        return self.visitChildren(ctx)
+
+    def visitDevolveAction(self, ctx):
+        """'player devolved evolved=pokemonRef to base=pokemon...'"""
+        if ctx.evolved and ctx.base:
+            jugador = obtener_texto(ctx.evolved.player())
+            evolved_pkmn = obtener_texto(ctx.evolved.pokemon())
+            base_pkmn = obtener_texto(ctx.base)
+            p = self.state.get_or_create_player(jugador)
+            p.devolve_pokemon(evolved_pkmn, base_pkmn)
         return self.visitChildren(ctx)
 
     def visitSwitchAction(self, ctx):

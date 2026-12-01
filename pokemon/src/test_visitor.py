@@ -7,7 +7,11 @@ import sys
 import os
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../..")))
 
+from error import analizar
+from pokemon.src.PokemonLexer import PokemonLexer
+from pokemon.src.PokemonParser import PokemonParser
 from pokemon.src.game_state import GameState
+from pokemon.src.visitor import PokemonGameStateVisitor
 
 
 def test_game_state_summary():
@@ -54,5 +58,25 @@ def test_game_state_summary():
     print("✅ Todas las aserciones de GameState pasaron con éxito.")
 
 
+def test_visitor_real_log():
+    """Prueba de integración: parsea un log real y verifica el estado extraído por el Visitor."""
+    raiz = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
+    log_path = os.path.join(raiz, "logs", "DrCompiler_Log_1.txt")
+    arbol, _, errores = analizar(log_path, PokemonLexer, PokemonParser, "game")
+    assert not errores.hay_errores(), f"Errores al parsear {log_path}: {errores.informe()}"
+
+    visitor = PokemonGameStateVisitor()
+    state = arbol.accept(visitor)
+
+    assert state.winner == "DrCompiler"
+    assert state.turn_count == 10
+    assert "DrCompiler" in state.players and "DudeJaden" in state.players
+    assert state.players["DrCompiler"].prizes_remaining == 0
+    assert state.players["DrCompiler"].total_damage_dealt == 860
+    assert state.players["DudeJaden"].total_damage_dealt == 630
+    print("✅ Prueba de integración del Visitor sobre DrCompiler_Log_1.txt superada.")
+
+
 if __name__ == "__main__":
     test_game_state_summary()
+    test_visitor_real_log()
