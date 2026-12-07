@@ -219,20 +219,19 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# Generado por ANTLR
-*Lexer.py
-*Parser.py
-*Listener.py
-*Visitor.py
+# Generado por ANTLR (nombres exactos: un patrón como *Visitor.py ignoraría código propio)
+cminus/CMinusLexer.py
+cminus/CMinusParser.py
+cminus/CMinusListener.py
+cminus/CMinusVisitor.py
+pokemon/src/PokemonLexer.py
+pokemon/src/PokemonParser.py
+pokemon/src/PokemonListener.py
+pokemon/src/PokemonVisitor.py
 *.interp
 *.tokens
 .antlr/
 
-!probarErrorListener.py
-!pokemon/src/visitor.py
-!pokemon/src/test_visitor.py
-
 # Índice de nombres reservados (se regenera con pokemon/src/comprobar_logs.py)
 pokemon/diccionario/nombres_reservados.txt
-!pokemon/generar_parser.py
 
