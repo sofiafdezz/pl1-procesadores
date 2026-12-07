@@ -177,7 +177,9 @@ El generador debe llamarse `compiler/generador.py` y ofrecer `generar(arbol, inf
 | 5 | `1`, `0`, `1` |
 | 6 | `El total es: 42` |
 
-**Nota.** En el editor web de Ripes, el texto con varios saltos de línea introducido de golpe queda en una sola línea; hubo que meterlo línea a línea. Al cargar un fichero (menú File) no debería ocurrir; conviene probarlo antes de la defensa.
+**Nota.** En el editor web de Ripes, el texto con varios saltos de línea introducido de golpe queda en una sola línea; hubo que meterlo línea a línea. Al cargar un fichero no ocurre.
+
+**Carga desde fichero.** Después se cargaron los cuatro `.s` completos, con comentarios, con File > Load Program > Source file, y dieron las mismas salidas con código de salida 0. Como la prueba era automática, el selector de ficheros del sistema se sustituyó por un script que entregaba a Ripes el contenido de cada fichero (idéntico al del repositorio, comprobado con SHA-256).
 
 ## Paso 6. Memoria de M1
 
@@ -189,7 +191,7 @@ El generador debe llamarse `compiler/generador.py` y ofrecer `generar(arbol, inf
 
 - Revisar y acordar con M2 y M3 el contrato (marco de pila, tipos de las ampliaciones, traducción directa).
 - Corregir `README.md` y el estado de partida de Pokémon (M4).
-- Nada está confirmado en git todavía (rama `pl2-m1-semantica`).
+- Decidir en grupo la declaración de uso de IA.
 
 ---
 
